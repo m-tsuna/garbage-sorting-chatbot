@@ -1,5 +1,7 @@
 # garbage-sorting-chatbot（ゴミ分別チャットボット）
 
+LINE 連携のサーバー（Vercel）：https://garbage-sorting-chatbot.vercel.app/api/callback （LINE の Webhook の受け口。使える人は自分だけに限っています）
+
 住んでいる自治体のゴミの分け方に答えるチャットボットです。[Dify](https://dify.ai) で作りました。
 捨てたい物の名前を入れると、何ゴミか・どう出すか（出す回数・袋・注意点）を、自治体の公式サイトに書いてある内容だけを使って答えます。
 
