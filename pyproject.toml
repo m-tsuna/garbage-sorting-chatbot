@@ -1,0 +1,10 @@
+# Vercel に「どのファイルの何を動かすか」を伝える設定
+[project]
+name = "garbage-sorting-chatbot"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = ["requests"]
+
+[tool.vercel]
+# api/callback.py の handler クラスを動かす
+entrypoint = "api.callback:handler"

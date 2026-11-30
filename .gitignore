@@ -18,3 +18,5 @@ private/
 test_answers*.json
 作業記録.md
 提出記事.md
+.vercel
+.env*
