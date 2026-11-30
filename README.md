@@ -53,10 +53,35 @@ python run_test.py
 
 答えは `test_answers.json` に保存されます。
 
+## LINE で使う（課題2）
+
+同じボットを LINE で使えるようにしました。LINE に品目名を送ると、Dify のボットの答えが返ってきます。
+
+```
+スマホの LINE → LINE のサーバー →（Webhook）→ Vercel の api/callback.py → Dify のボット
+                                   ← 答えを返す（リプライ）←
+```
+
+- `api/callback.py`：Vercel のサーバーレス関数。LINE からの知らせの署名を確かめ、許可したユーザー（自分）の質問だけを Dify に渡し、答えを返す。待つ間は「…」の動きを出す。スタンプには「文字で送って」、Dify につながらないときは「少し時間をおいて」と返す
+- `tests/test_callback.py`：単体テスト（LINE・Dify には送らない）。`python -m unittest discover tests`
+- 使う技術：Vercel（Hobby プラン）、LINE Messaging API、Dify の API、Python の `requests`・`hmac`
+- 要件定義：`要件定義書_課題2.md`
+
+### 公開の手順
+
+1. LINE 公式アカウントを作り、Messaging API を有効にする。応答設定で「応答メッセージ」をオフ
+2. Vercel でこのリポジトリを Import し、環境変数に次の4つを入れて Deploy
+3. LINE Developers の「Messaging API設定」→ Webhook URL に `https://（Vercel の URL）/api/callback` を入れ、「Webhookの利用」をオン
+
 ## 秘密ファイルの用意の仕方
 
-`run_test.py` は Dify の API キーを使います。Dify のアプリの「API アクセス」→「API キー」で作ったキー（`app-` で始まる）を、このフォルダの `.env` に次の形で書いてください。`.env` は `.gitignore` に入っていて、GitHub には載りません。
+`run_test.py` と `api/callback.py` は鍵を使います。Dify のアプリの「API アクセス」→「API キー」で作ったキー（`app-` で始まる）を、このフォルダの `.env` に次の形で書いてください。`.env` は `.gitignore` に入っていて、GitHub には載りません。
 
 ```
 DIFY_API_KEY=app-xxxxxxxx
+LINE_CHANNEL_SECRET=（LINE の Channel secret）
+LINE_CHANNEL_ACCESS_TOKEN=（LINE のチャネルアクセストークン（長期））
+ALLOWED_USER_ID=（LINE Developers の「あなたのユーザーID」。U で始まる）
 ```
+
+LINE で使うときは、同じ4つを Vercel の「Settings」→「Environment Variables」にも入れます。
