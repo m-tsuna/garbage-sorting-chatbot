@@ -1,6 +1,6 @@
 .env
 private/
 作業記録.md
-提出記事.md
+提出記事*.md
 test_answers*.json
 __pycache__/

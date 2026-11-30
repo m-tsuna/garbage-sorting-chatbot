@@ -59,6 +59,8 @@ python run_test.py
 
 同じボットを LINE で使えるようにしました。LINE に品目名を送ると、Dify のボットの答えが返ってきます。
 
+![LINE での画面（スプレー缶の答えとスタンプへの返事）](docs/line_spray_sticker.png)
+
 ```
 スマホの LINE → LINE のサーバー →（Webhook）→ Vercel の api/callback.py → Dify のボット
                                    ← 答えを返す（リプライ）←

@@ -4,7 +4,7 @@ token.json
 .env
 
 # 提出用のファイル
-提出記事.md
+提出記事*.md
 提出記事.html
 
 # Python が自動で作るフォルダ
@@ -17,6 +17,5 @@ __pycache__/
 private/
 test_answers*.json
 作業記録.md
-提出記事.md
 .vercel
 .env*
